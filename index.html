@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multilingual Chatbot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-block">
+        <p class="eyebrow">Multilingual Chatbot</p>
+        <h1>Conversations that feel like a real assistant.</h1>
+        <p class="hero-copy">
+          Use text or your microphone to ask for facts, run web searches, check time or weather,
+          and play music directly inside the app from the same FastAPI backend.
+        </p>
+      </div>
+
+      <div class="sidebar-card">
+        <p class="section-label">Supported Languages</p>
+        <ul class="language-list">
+          <li>English</li>
+          <li>Tamil</li>
+          <li>Hindi</li>
+          <li>Telugu</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-card">
+        <p class="section-label">Prompt Ideas</p>
+        <div class="quick-prompts" id="quickPrompts">
+          <button type="button" data-prompt="Who is A. P. J. Abdul Kalam?">Who is A. P. J. Abdul Kalam?</button>
+          <button type="button" data-prompt="மழை நிலவரம் தேடு">Tamil weather search</button>
+          <button type="button" data-prompt="गाना चलाओ अरिजीत सिंह">Hindi song request</button>
+          <button type="button" data-prompt="సమయం చెప్పు">Telugu time request</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="chat-panel">
+      <header class="chat-topbar">
+        <div class="assistant-meta">
+          <div class="assistant-avatar">AI</div>
+          <div>
+            <h2>Assistant</h2>
+            <p id="statusText">Ready</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <label class="language-picker">
+            <span>Language</span>
+            <select id="language">
+              <option value="english">English</option>
+              <option value="tamil">Tamil</option>
+              <option value="hindi">Hindi</option>
+              <option value="telugu">Telugu</option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <section class="chat-window" id="chatWindow" aria-live="polite">
+        <article class="message assistant">
+          <div class="message-meta">
+            <span class="message-role">Assistant</span>
+          </div>
+          <div class="bubble">
+            Ask me to search, explain something, play music, tell the time, or check the weather. You can also use the mic button.
+          </div>
+        </article>
+      </section>
+
+      <form class="composer" id="chatForm">
+        <label class="sr-only" for="messageInput">Message</label>
+        <div class="task-box">
+          <div class="task-box-header">
+            <span class="task-box-title">Ask The Assistant</span>
+            <span class="task-box-subtitle">Type a task or speak it</span>
+          </div>
+          <div class="task-box-body">
+            <textarea
+              id="messageInput"
+              rows="2"
+              placeholder="Example: search AI news, tell me the weather, play Arijit Singh, or explain machine learning..."
+              required
+            ></textarea>
+          </div>
+          <div class="task-box-footer">
+            <button type="button" id="micButton" class="mic-button" aria-pressed="false">Mic</button>
+            <button id="sendButton" type="submit" class="send-button">Send Prompt</button>
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

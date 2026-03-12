@@ -1,0 +1,6 @@
+INFO:     Will watch for changes in these directories: ['C:\\Users\\paul7\\OneDrive\\Desktop\\winter arc\\projhubr']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [1664] using StatReload
+INFO:     Started server process [25480]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
